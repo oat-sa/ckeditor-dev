@@ -23,6 +23,11 @@ CKEDITOR.plugins.add('taotooltip', {
 		function tooltipCanBeCreated(editor) {
 			var selection = editor.getSelection();
 			var nativeSelection = selection.getNative();
+
+			if (!nativeSelection || nativeSelection.rangeCount === 0) {
+				return false;
+			}
+
 			var startContainer = null;
 			if (selection.getRanges()[0]) {
 				startContainer = selection.getRanges()[0].startContainer;
